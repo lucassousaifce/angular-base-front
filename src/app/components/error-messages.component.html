@@ -1,0 +1,23 @@
+@if (showErrors) {
+  <div class="invalid-feedback d-block">
+    @if (control?.errors?.['apiError']) {
+      <div>{{ control?.errors?.['apiError'] }}</div>
+    }
+    @if (control?.errors?.['required']) {
+      <div>Este campo é obrigatório.</div>
+    }
+    @if (control?.errors?.['email']) {
+      <div>Informe um e-mail válido.</div>
+    }
+    @if (control?.errors?.['minlength']) {
+      <div>
+        Mínimo de {{ control?.errors?.['minlength']?.requiredLength }} caracteres.
+      </div>
+    }
+    @if (control?.errors?.['maxlength']) {
+      <div>
+        Máximo de {{ control?.errors?.['maxlength']?.requiredLength }} caracteres.
+      </div>
+    }
+  </div>
+}
